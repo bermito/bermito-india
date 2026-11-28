@@ -1,29 +1,14 @@
-# Bermito.in — The Descent
+# Bermito.in — The Roastery
 
-The brand experience for Bermito Coffee Roastery, Kozhikode. One continuous
-camera move — WORLD → INDIA → KERALA → KOZHIKODE → the roast → first crack →
-into the cup — with the whole universe rendered in the Bermito circle system
-and the colour of everything following the roast: raw green → yellow → brown.
+The homepage introduces the Kozhikode roastery and links to Bermito retail and Ploomi wholesale. The journal lives at `/journal/`. The site serves static files from the repository root. The earlier experience is available at `/descent.html` and `/classic.html`.
 
-Two pages:
-
-- **index.html — The Descent.** The immersive Three.js film. Requires WebGL
-  and JavaScript; politely bows out otherwise.
-- **classic.html — the classic story.** The full editorial site (map journey,
-  five chapters, tasting ritual, values). It is the automatic fallback for
-  no-JS (meta refresh), reduced motion and no-WebGL visitors, and is linked
-  from the descent's landing for anyone who prefers a calmer read.
-
-This is deliberately **not** a second shop. No catalogue, no cart, no checkout.
-
----
 
 ## Running it
 
 There is no build toolchain to install and no dependencies to download.
 
 ```bash
-npm run build     # regenerates index.html from content/brandStory.js
+npm run build     # regenerates the legacy classic and descent pages
 npm run lint      # pre-flight checks (assets, alt text, links, logo integrity)
 npm start         # serves the folder at http://localhost:4173
 ```
@@ -65,10 +50,12 @@ optional — `index.html` is committed already built.
 ## Where things live
 
 ```
-index.html                 THE OBJECT — the immersive film
-classic.html               the classic story site (also the fallback)
-content/brandStory.js      ← EDIT THIS. Copy, chapters, links, unapproved facts
-styles/tokens.css          ← EDIT THIS. Colours, type, spacing, motion
+index.html                 Bermito homepage with the two brand links
+journal/                   journal index and articles
+descent.html               THE OBJECT — the original immersive film
+classic.html               the original classic story and descent fallback
+content/brandStory.js      source for the original classic story
+styles/tokens.css          styles for the original immersive and classic pages
 styles/descent.css         film HUD, beats, loader, landing
 styles/main.css            classic page layout and components
 scripts/experience.js      the Three.js object (mark, bean, drum, cup, camera)
@@ -102,8 +89,7 @@ Story text lives in DOM overlays (real, crawlable HTML) timed to the film.
 ### Changing copy
 
 Edit `content/brandStory.js`, then run `npm run build`. The chapters, tasting
-stages and values sections of `index.html` are regenerated from it. Everything
-else in `index.html` you can edit directly.
+stages and values sections of `classic.html` are regenerated from it. Edit the homepage and journal HTML directly.
 
 ### Changing brand values
 
@@ -171,7 +157,7 @@ clipped type, no broken images, no console errors.
 
 ---
 
-## What still needs you
+## Original concept asset checklist
 
 See `ASSET-CHECKLIST.md`. In short: real photography, the founding year, the
 roastery address and coordinates, approved social links, and verification of

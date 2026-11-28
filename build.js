@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ==================================================================
    BERMITO.IN — BUILD
-   Renders the story, tasting and values sections of index.html from
+   Renders the story, tasting and values sections of classic.html from
    content/brandStory.js, so that copy has exactly one source of truth
    while the published HTML stays fully static and crawlable.
 
@@ -14,7 +14,7 @@ const vm = require('vm');
 
 const ROOT = __dirname;
 const HTML = path.join(ROOT, 'classic.html');   // generated story sections live here
-const IMMERSIVE_PAGES = ['index.html','descent.html'].map(f=>path.join(ROOT,f)); // SVG-inline pass only
+const IMMERSIVE_PAGES = ['descent.html'].map(f=>path.join(ROOT,f)); // SVG-inline pass only
 
 /* --- load the content file in a sandbox ------------------------- */
 const sandbox = { window: {} };
@@ -78,7 +78,7 @@ let html = fs.readFileSync(HTML, 'utf8');
 
 function inject(name, block) {
   const re = new RegExp(`(<!-- @generated:${name} -->)[\\s\\S]*?(<!-- /@generated:${name} -->)`);
-  if (!re.test(html)) throw new Error(`Missing @generated:${name} markers in index.html`);
+  if (!re.test(html)) throw new Error(`Missing @generated:${name} markers in classic.html`);
   html = html.replace(re, `$1\n${block}\n  $2`);
 }
 
@@ -124,6 +124,6 @@ const pending = Object.entries(C.facts).filter(([, v]) => v === null).map(([k]) 
 const missingLinks = Object.entries(C.links).filter(([, v]) => !v).map(([k]) => k);
 
 console.log(`Inlined ${inlined} brand SVGs.`);
-console.log(`Built index.html — ${C.chapters.length} chapters, ${C.tasting.length} tasting stages, ${C.values.length} values.`);
+console.log(`Built classic.html — ${C.chapters.length} chapters, ${C.tasting.length} tasting stages, ${C.values.length} values.`);
 if (pending.length) console.log(`Awaiting approval (omitted from the page): ${pending.join(', ')}`);
 if (missingLinks.length) console.log(`Links not yet supplied (elements removed at runtime): ${missingLinks.join(', ')}`);
