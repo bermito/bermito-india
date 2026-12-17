@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>The Coffee Journal by Bermito</title><link>https://www.bermito.in/journal/</link>
+<atom:link href="https://www.bermito.in/journal/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Indian coffee farms, home brewing and café guides from Kozhikode, Kerala.</description>
+<language>en-IN</language>
+<item><title>Three coffees from Kerala, tasted side by side</title><link>https://www.bermito.in/journal/kerala-specialty-coffee/</link>
+<guid isPermaLink="true">https://www.bermito.in/journal/kerala-specialty-coffee/</guid><description>What do Excelsa, Robusta and Arabica taste like? Start with three lots from Terra Vagamon, Silent Valley and Kuruvinakunnel.</description>
+<category>Origins</category></item><item><title>A pour-over recipe for one or two</title><link>https://www.bermito.in/journal/pour-over-coffee-ratio/</link>
+<guid isPermaLink="true">https://www.bermito.in/journal/pour-over-coffee-ratio/</guid><description>Start with 15 g of coffee and 240 g of water. Scale the recipe for your brewer, then adjust the grind by taste.</description>
+<category>Brewing</category></item><item><title>Choosing a house espresso for a café</title><link>https://www.bermito.in/journal/choosing-house-espresso/</link>
+<guid isPermaLink="true">https://www.bermito.in/journal/choosing-house-espresso/</guid><description>Test two blends in the drinks you sell most, then compare the cost of each espresso at the dose that tastes best.</description>
+<category>For cafés</category></item><item><title>Tasting Tsiese, a coffee from Nagaland</title><link>https://www.bermito.in/journal/tasting-tsiese/</link>
+<guid isPermaLink="true">https://www.bermito.in/journal/tasting-tsiese/</guid><description>At Tsiese Coffee Farm, a local rice yeast culture is part of the story behind a coffee that reminded us of melon and mosambi.</description>
+<category>Origins</category></item><item><title>Choosing coffee beans for your first home brew</title><link>https://www.bermito.in/journal/choosing-coffee-beans-india/</link>
+<guid isPermaLink="true">https://www.bermito.in/journal/choosing-coffee-beans-india/</guid><description>A guide to the details worth reading on a coffee bag, from grind and roast date to the flavours you like.</description>
+<category>Roastery</category></item><item><title>Coffee by the sea</title><link>https://www.bermito.in/journal/coffee-by-the-sea/</link>
+<guid isPermaLink="true">https://www.bermito.in/journal/coffee-by-the-sea/</guid><description>A folding table, a hand grinder and the last light on the Kerala coast. Watch our short film and pack for a brew outdoors.</description>
+<category>Brewing</category></item><item><title>From our roastery to your bar</title><link>https://www.bermito.in/journal/two-coffee-bars/</link>
+<guid isPermaLink="true">https://www.bermito.in/journal/two-coffee-bars/</guid><description>Two counters, two different ways to choose coffee. Why we roast for home brewers and café teams under separate names.</description>
+<category>Roastery</category></item>
+</channel></rss>

@@ -2,35 +2,30 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "node build.js",
-  "outputDirectory": ".",
-  "cleanUrls": true,
-  "trailingSlash": false,
+  "outputDirectory": "public",
+  "trailingSlash": true,
+  "redirects": [
+    {"source":"/classic","destination":"/roastery/","permanent":true},
+    {"source":"/classic/","destination":"/roastery/","permanent":true},
+    {"source":"/classic.html","destination":"/roastery/","permanent":true},
+    {"source":"/descent","destination":"/roastery/","permanent":true},
+    {"source":"/descent/","destination":"/roastery/","permanent":true},
+    {"source":"/descent.html","destination":"/roastery/","permanent":true},
+    {"source":"/bermito-in-preview.html","destination":"/","permanent":true},
+    {"source":"/bermito-in-preview/","destination":"/","permanent":true},
+    {"source":"/index.html","destination":"/","permanent":true},
+    {"source":"/journal/index.html","destination":"/journal/","permanent":true},
+    {"source":"/journal/:slug/index.html","destination":"/journal/:slug/","permanent":true},
+    {"source":"/roastery/index.html","destination":"/roastery/","permanent":true},
+    {"source":"/blogs/journal/","destination":"/journal/","permanent":true},
+    {"source":"/assets/brand/favicon.svg","destination":"/assets/favicon.svg","permanent":true},
+    {"source":"/assets/brand/apple-touch-icon.png","destination":"/assets/apple-touch-icon.png","permanent":true},
+    {"source":"/assets/brand/bermito-wordmark.svg","destination":"/assets/bermito-logo.svg","permanent":true},
+    {"source":"/assets/images/og-bermito.jpg","destination":"/assets/beach-brew.jpg","permanent":true}
+  ],
   "headers": [
-    {
-      "source": "/assets/fonts/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
-      ]
-    },
-    {
-      "source": "/assets/(images|brand)/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=2592000" }
-      ]
-    },
-    {
-      "source": "/scripts/geo-data.js",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=2592000" }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    }
+    {"source":"/assets/fonts/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"},{"key":"Access-Control-Allow-Origin","value":"*"}]},
+    {"source":"/assets/(.*)\\.(webp|jpg|png|mp4|svg)","headers":[{"key":"Cache-Control","value":"public, max-age=86400, stale-while-revalidate=604800"}]},
+    {"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}
   ]
 }

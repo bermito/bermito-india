@@ -1,11 +1,13 @@
 {
   "name": "bermito-in",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Bermito.in — brand story site for Bermito Coffee Roastery, Kozhikode",
+  "description": "Bermito and Ploomi in Kozhikode, Kerala. The Coffee Journal.",
   "scripts": {
+    "generate": "python3 -B tools/generate.py",
     "build": "node build.js",
-    "lint": "node lint.js",
-    "start": "python3 -m http.server 4173"
+    "lint": "node --check assets/site.js && python3 -B tools/check.py",
+    "test": "npm run lint && npm run build",
+    "start": "npm run build && python3 -m http.server 4173 --directory public"
   }
 }

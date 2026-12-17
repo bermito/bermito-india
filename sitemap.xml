@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://bermito.in/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://www.bermito.in/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.bermito.in/journal/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.bermito.in/journal/kerala-specialty-coffee/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.bermito.in/journal/pour-over-coffee-ratio/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.bermito.in/journal/choosing-house-espresso/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.bermito.in/journal/tasting-tsiese/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.bermito.in/journal/choosing-coffee-beans-india/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.bermito.in/journal/coffee-by-the-sea/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.bermito.in/journal/two-coffee-bars/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.bermito.in/roastery/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
