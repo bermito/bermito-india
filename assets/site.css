@@ -1,4 +1,5 @@
 /* Bermito Coffee Labs */
+@font-face{font-family:"Brunswick Grotesque";src:url(fonts/BrunswickGrotesque-Regular.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/DMSans_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/DMSans_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Fraunces;src:url(fonts/Fraunces_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -6,7 +7,7 @@
 :root{
   --paper:#fcfaf5;--ink:#37291f;--brown:#51453d;--sub:#685f55;--bronze:#915228;--line:#d9d2c9;
   --cream:#f1ebdf;--yellow:#ffe212;--purple:#602e76;--gutter:clamp(24px,5vw,90px);
-  --sans:"DM Sans",Arial,sans-serif;--serif:Fraunces,"Times New Roman",serif;
+  --brand:"Brunswick Grotesque","DM Sans",Arial,sans-serif;--sans:var(--brand);--serif:var(--brand);
   --gap:clamp(20px,2.3vw,42px);--block:clamp(60px,7vw,125px);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -418,3 +419,36 @@ figcaption{font:400 .91rem/1.45 var(--sans);color:var(--sub);margin-top:13px}
   .lots td,.lots th {padding:0;font-size:.94rem}
   .lots td:last-child {grid-column:1/-1}
 }
+
+/* Use the original Bermito typeface in the shared shell and brand pages. */
+:is(.journal,.article) main {--sans:"DM Sans",Arial,sans-serif;--serif:Fraunces,"Times New Roman",serif;font-family:var(--sans)}
+body {font-synthesis:none}
+:is(.journal,.article) main {font-synthesis:weight style}
+.mast,.home,.about,footer,.search-popup {letter-spacing:-.012em}
+.primary a,.lookup,.phone-journal {letter-spacing:-.012em}
+.home .brand-content p {letter-spacing:-.015em;font-size:clamp(1rem,1.28vw,1.35rem)}
+.home .pill,.home .under,.about .under,.see-all {font-weight:400;letter-spacing:-.01em}
+.home .pill {font-size:1.04rem}
+.home .seal text {font-weight:400;letter-spacing:1.25px}
+.home .seal text:nth-child(2) {letter-spacing:1.9px}
+.home em,.about em {font-style:normal}
+.home .section-line h2,.about h1,.about h2 {letter-spacing:-.045em;line-height:1.1}
+.home .story-tile h3,.about #process h3 {letter-spacing:-.028em;line-height:1.15}
+.home .category span:first-child,footer h2,.about .micro {font-weight:400;letter-spacing:.1em}
+.about #selection .under {margin-top:12px}
+footer a {overflow-wrap:anywhere}
+@media(max-width:950px) and (min-width:741px) {
+ .home .brand-content p {max-width:23ch;min-height:2.8em}
+ .primary {gap:14px}
+ .mast-row {grid-template-columns:auto 1fr auto}
+ .primary {justify-content:center}
+}
+@media(max-width:740px){
+ .home .brand-content p {max-width:30ch;font-size:1rem}
+ .home .pill {font-size:.96rem}
+ .home .highlights .section-line h2 {font-size:clamp(1.35rem,6.15vw,2rem)}
+ .home .highlights .section-line .under {font-size:.82rem}
+ .about .about-page .opening h1 {font-size:clamp(2.45rem,11vw,3.45rem)}
+ .mast-row {gap:5px}
+}
+@media(max-width:370px){.home .highlights .section-line .under{font-size:.75rem}}

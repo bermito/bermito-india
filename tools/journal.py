@@ -28,9 +28,9 @@ def story(slug, topic, title, seo, deck, cover, alt, keywords, lead, sections, c
     return dict(slug=slug, topic=topic, title=title, seo=seo, deck=deck, cover=cover, alt=alt, keywords=keywords, lead=lead, sections=sections, cta=cta, related=related)
 
 posts = [
-story(KERALA, "Origins", "Three coffees from Kerala, tasted side by side",
-    "Kerala specialty coffee from three estates",
-    "What do Excelsa, Robusta and Arabica taste like? Start with three lots from Terra Vagamon, Silent Valley and Kuruvinakunnel.",
+story(KERALA, "Origins", "Specialty coffee in Kerala, from three estates",
+    "Specialty Coffee in Kerala | Three Estates Compared",
+    "Explore Wayanad and Travancore, then compare Excelsa, Robusta and Arabica from Terra Vagamon, Silent Valley and Kuruvinakunnel.",
     "harvest.webp", "A hand lifting a branch heavy with ripe red coffee cherries", "kerala origins sample box specialty coffee canephora vagamon cupping robusta arabica excelsa India",
     """<p>There’s a particular kind of quiet at a coffee tasting. Everyone has a spoon, the names of the farms are still hidden, and someone is trying to decide if the sweetness in their cup reminds them of a plum or a piece of jaggery.</p>
     <p>At our Kerala Origins tastings in Kozhikode and Kochi, we wanted people to get to know the farms behind those cups. These three lots from our Kerala Origins releases make a good place to start. All three grew in the same state. Each left us with a very different memory.</p>
@@ -44,6 +44,9 @@ story(KERALA, "Origins", "Three coffees from Kerala, tasted side by side",
       </tbody>
     </table></div>""",
     [
+    ("growing-regions", "Where is coffee grown in Kerala?", """<p>Two names to look for on a bag are Wayanad and Travancore. The <a href="https://coffeeboard.gov.in/coffee-regions-india.html">Coffee Board of India’s regional guide</a> lists Robusta as the main coffee in both. It places Wayanad’s coffee at 600–900 metres above sea level and Travancore’s across a wider range, from 400 to 1,600 metres.</p>
+    <p>On our bags, the place where the coffee grew and the place where we roasted it are two different details. “Roasted in Kozhikode” tells you where our roastery is. To find the origin, look for the estate name, then check which variety the farmer grew and how the cherries were processed.</p>
+    <p>For a first tasting, start with a flavour you recognise. If you like chocolate, try the Silent Valley cup first. If you prefer citrus, start with Kuruvinakunnel. Then taste the Excelsa alongside it and see how the sweetness changes.</p>"""),
     ("terra-vagamon", "Terra Vagamon Conservancy", """<p><strong>Excelsa · 120-hour anoxic process</strong></p>
     <p>We kept coming back to plum. Then the sweetness felt darker, closer to molasses. Clove lingered at the end. If you’re tasting alongside a friend, try talking about the fruit first. Would you pick it straight off a tree, or spoon it out of a jar?</p>
     <p>The 120 hours on this label describe one step in the processing of this particular lot. Another Excelsa, even from the same estate, can take you somewhere quite different.</p>
@@ -54,6 +57,9 @@ story(KERALA, "Origins", "Three coffees from Kerala, tasted side by side",
     ("kuruvinakunnel", "Kuruvinakunnel Estate", """<p><strong>Arabica · SLN 5B × SLN 9 · Washed</strong></p>
     <p>Here the first impression was citrus. The sweetness reminded us of brown sugar, with a trace of clove. We found that same spice in the Excelsa. Going back to those two cups after the Robusta is the part of this comparison we like best.</p>
     <p>Three lots give us plenty to talk about, but they can’t tell us how every Arabica, Canephora or Excelsa will taste. The farms, varieties and processing differ as well.</p>"""),
+    ("choosing-a-coffee", "Which Kerala coffee should I brew at home?", f"""<p>For a milk drink, we’d start with a coffee that reminds us of chocolate and nuts. Taste a spoonful black before adding milk. The cherry note we found in Sweet Silence is easier to pick out that way.</p>
+    <p>For a paper filter, try the washed Arabica and the anoxic Excelsa side by side. Keep the recipe steady. In our cups, the difference between citrus and plum was easier to notice as the coffee cooled.</p>
+    <p>These are past releases. If you’re choosing from a different harvest, use the tasting notes as a starting point and {link(BEANS,'check the details on the bag')} before ordering.</p>"""),
     ("taste-at-home", "Try a side-by-side tasting", f"""<p>Pick two coffees you have, even if they’re completely different from these three. Ask a friend to mark the cups A and B underneath. Use the same brewer, water, coffee dose and {link(BREW,'brewing ratio')} for both. Pour small servings and leave some for a second round.</p>
     <p>First, which smells sweeter? Next, which feels heavier? Finally, take another sip when both have cooled. Write down the one you’d refill before you turn the cups over. That answer is often the most useful thing to take home.</p>""")],
     ("Our sample selection changes and may differ from these three releases.", "Build a box from today’s coffees", SAMPLE), [NAGALAND, BEANS]),
@@ -178,3 +184,6 @@ story(COUNTERS, "Roastery", "From our roastery to your bar",
     ("Putting together a café menu?", "Explore Ploomi wholesale", TRADE), [CAFE, BEANS])
 ]
 
+
+# Preserve first publication when updating an existing guide.
+next(p for p in posts if p["slug"] == KERALA)["modified"] = "2026-12-18"

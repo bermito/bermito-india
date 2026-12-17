@@ -71,7 +71,7 @@ FOOT = f"""<footer id="contact">
   <div class="footer-grid">
     <div class="foot-brand"><a href="/" aria-label="Bermito home">{LOGO}</a><p>Specialty coffee roasters<br>Kozhikode, Kerala, India</p></div>
     <div><h2>Our brands</h2><a href="{SHOP}">Shop Bermito coffee</a><a href="{TRADE}">Ploomi Coffee wholesale</a><a href="{TRIAL}">Café samples</a></div>
-    <div><h2>Explore</h2><a href="/journal/">Coffee journal</a><a href="/roastery/">Our roastery</a><a href="/journal/coffee-by-the-sea/">The beach film</a></div>
+    <div><h2>Explore</h2><a href="/journal/">Coffee journal</a><a href="/roastery/">Our roastery</a><a href="/journal/kerala-specialty-coffee/">Kerala coffee guide</a><a href="/journal/coffee-by-the-sea/">The beach film</a></div>
     <div><h2>Get in touch</h2><a href="mailto:{MAIL}">{MAIL}</a><a href="https://bermito.com/pages/contact">Contact the roastery</a><a href="https://www.instagram.com/bermitoindia/">Instagram</a></div>
     <a class="footer-symbol" href="#top" aria-label="Back to top"><img src="/assets/live-through-coffee-disk.svg" alt="" loading="lazy" width="108" height="108"></a>
   </div>
@@ -85,8 +85,9 @@ FOOT = f"""<footer id="contact">
 
 def page(route, kind, title, desc, card, alt, content, extra, crumbs):
     post = next((p for p in posts if p['url']==route), None)
-    updated = post['modified'] if post else (max(p['modified'] for p in posts) if kind == 'journal' else LAUNCH)
+    updated = post['modified'] if post else (max(p['modified'] for p in posts) if kind == 'journal' else '2026-12-18')
     pages[route] = updated
+    reading_font = '<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/fonts/Fraunces_400Regular.woff2">' if kind in ('article','journal') else ''
     article_meta = ''
     if post:
         article_meta = f'''<meta property="article:published_time" content="{post['published']}">
@@ -130,8 +131,8 @@ def page(route, kind, title, desc, card, alt, content, extra, crumbs):
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/assets/{card}">
 <meta name="twitter:image:alt" content="{esc(alt)}">
-<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/fonts/DMSans_400Regular.woff2">
-<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/fonts/Fraunces_400Regular.woff2">
+<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/fonts/BrunswickGrotesque-Regular.woff2">
+{reading_font}
 <link rel="stylesheet" href="/assets/site.css">
 <noscript><style>.tools,[data-recipe],[data-recipe-intro],[data-costs]{{display:none!important}}</style></noscript>
 <script type="application/ld+json">{metadata}</script>
@@ -163,7 +164,7 @@ def home():
   <a class="choice retail" href="{SHOP}">
     <img class="panorama" src="/assets/pour.jpg" alt="" width="910" height="512" fetchpriority="high">
     <div class="brand-content"><h2><img src="/assets/bermito-logo.svg" width="280" height="78" alt="Bermito Coffee Roasters"></h2>
-    <p>Coffee for home, roasted in Kozhikode.</p>
+    <p>Specialty coffee roasted in Kozhikode, Kerala.</p>
     <span class="pill">Shop coffee</span></div>
   </a>
   <a class="choice trade" href="{TRADE}">
@@ -179,7 +180,7 @@ def home():
 <div class="grid tiles">{''.join(card(p,3) for p in posts[:3])}</div>
 </section>"""
     page('/','home','Specialty Coffee Roasters in Kerala | Bermito & Ploomi',
-    'Shop Bermito specialty coffee for home, find Ploomi wholesale coffee for cafés and read brewing guides and Indian origin stories from our Kozhikode roastery.',
+    'Meet Bermito Coffee Roasters in Kozhikode, Kerala. Shop coffee for home, visit Ploomi for wholesale, or explore Kerala estates and brewing guides.',
     'beach-brew.jpg','A pour-over on the Kerala coast',body,[],[])
 
 def journal():
@@ -240,7 +241,8 @@ def roastery():
     ('selection', 'green-beans.webp', 'Unroasted coffee in cupped hands', 'Choosing a lot', 'We start with the farm, the people who grew the coffee and the choices they made after harvest. A small sample roast gives us a first taste. We write down what we’d like to keep in the cup.'),
     ('roasting', 'cooling.webp', 'Beans moving in a roaster’s cooling tray', 'Finding the roast', 'Here in Kozhikode, we roast in small batches. For each lot, we adjust the heat, airflow and timing. We’re looking for the point where we can taste the sweetness and still pick out the fruit or spice we found in that first sample.'),
     ('tasting', 'bermito-tasting.webp', 'A member of our team tasting coffee at the brew bench', 'Tasting as it cools', 'We smell the coffee first. Then we taste it warm and come back to it as it cools. A note like sweet lime might only show up after a few minutes. Those are the moments we try to describe on the pack.')]
-    steps = ''.join(f'<section id="{key}"><div class="frame"><img src="/assets/{image}" alt="{alt}" loading="lazy"></div><h3>{label}</h3><p>{copy}</p></section>' for key,image,alt,label,copy in process)
+    guide = '<a class="under" href="/journal/kerala-specialty-coffee/">Compare three Kerala coffees</a>'
+    steps = ''.join(f'<section id="{key}"><div class="frame"><img src="/assets/{image}" alt="{alt}" loading="lazy"></div><h3>{label}</h3><p>{copy}</p>{guide if key=="selection" else ""}</section>' for key,image,alt,label,copy in process)
     body = f"""<div class="wrap about-page"><section class="opening" id="roastery">
 <div><p class="micro">Our roastery</p><h1>Roasted in <em>Kozhikode.</em></h1>
 <p>It started with a small lot of coffee. We wanted to know where its sweetness came from, and how much of it we could bring out in the roast.</p>
